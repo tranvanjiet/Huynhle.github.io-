@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>AimLock Control Panel</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: radial-gradient(circle, #0f172a, #020617);
+        color: #00f7ff;
+    }
+
+    .menu {
+        width: 320px;
+        padding: 20px;
+        border-radius: 15px;
+        background: rgba(0,0,0,0.7);
+        box-shadow: 0 0 20px #00f7ff;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 15px;
+        text-shadow: 0 0 10px #00f7ff;
+    }
+
+    .option {
+        margin: 10px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .switch {
+        position: relative;
+        width: 50px;
+        height: 25px;
+    }
+
+    .switch input {
+        display: none;
+    }
+
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        background: #333;
+        border-radius: 25px;
+        width: 100%;
+        height: 100%;
+        transition: 0.3s;
+    }
+
+    .slider:before {
+        content: "";
+        position: absolute;
+        height: 20px;
+        width: 20px;
+        left: 3px;
+        top: 2.5px;
+        background: white;
+        border-radius: 50%;
+        transition: 0.3s;
+    }
+
+    input:checked + .slider {
+        background: #00f7ff;
+        box-shadow: 0 0 10px #00f7ff;
+    }
+
+    input:checked + .slider:before {
+        transform: translateX(24px);
+    }
+
+    .range {
+        width: 100%;
+    }
+
+    .value {
+        font-size: 12px;
+        opacity: 0.7;
+    }
+</style>
+</head>
+<body>
+
+<div class="menu">
+    <h2>⚡ AIMLOCK PANEL</h2>
+
+    <div class="option">
+        <span>AimLock</span>
+        <label class="switch">
+            <input type="checkbox">
+            <span class="slider"></span>
+        </label>
+    </div>
+
+    <div class="option">
+        <span>Auto Headshot</span>
+        <label class="switch">
+            <input type="checkbox">
+            <span class="slider"></span>
+        </label>
+    </div>
+
+    <div class="option">
+        <span>No Recoil</span>
+        <label class="switch">
+            <input type="checkbox">
+            <span class="slider"></span>
+        </label>
+    </div>
+
+    <div class="option">
+        <span>Aim Speed</span>
+    </div>
+    <input type="range" min="1" max="100" value="50" class="range" id="aimSpeed">
+    <div class="value" id="aimSpeedValue">50%</div>
+
+    <div class="option">
+        <span>FOV Lock</span>
+    </div>
+    <input type="range" min="10" max="180" value="90" class="range" id="fov">
+    <div class="value" id="fovValue">90°</div>
+
+</div>
+
+<script>
+const aimSpeed = document.getElementById("aimSpeed");
+const aimSpeedValue = document.getElementById("aimSpeedValue");
+
+const fov = document.getElementById("fov");
+const fovValue = document.getElementById("fovValue");
+
+aimSpeed.oninput = () => {
+    aimSpeedValue.innerText = aimSpeed.value + "%";
+};
+
+fov.oninput = () => {
+    fovValue.innerText = fov.value + "°";
+};
+</script>
+
+</body>
+</html>
